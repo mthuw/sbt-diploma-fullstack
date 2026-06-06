@@ -1,17 +1,3 @@
-# SBT Diploma Frontend
-
-This is a React + Vite frontend for a university diploma verification system using Soulbound Tokens.
-
-## Features
-
-- University dashboard
-- Issue diploma SBT form
-- Employer diploma verifier
-- Student diploma viewer
-- Diploma revocation interface
-- Backend REST API integration
-- Clean responsive UI
-
 ## Install
 
 ```bash
