@@ -3,10 +3,10 @@ import { Award, CheckCircle, ShieldAlert, Users } from "lucide-react";
 import { api } from "../api.js";
 
 const fallbackStats = {
-  issuedDiplomas: 0,
-  activeDiplomas: 0,
-  revokedDiplomas: 0,
-  verifications: 0
+  issuedDip: 0,
+  revokeDip: 0,
+  activeDip: 0,
+  verification: 0
 };
 
 export default function Dashboard() {
@@ -21,10 +21,10 @@ export default function Dashboard() {
   }, []);
 
   const cards = [
-    { label: "Issued Diplomas", value: stats.issuedDiplomas, icon: Award, description: "Total SBT diplomas minted" },
-    { label: "Active Diplomas", value: stats.activeDiplomas, icon: CheckCircle, description: "Valid and non-revoked credentials" },
-    { label: "Revoked Diplomas", value: stats.revokedDiplomas, icon: ShieldAlert, description: "Diplomas marked as invalid" },
-    { label: "Verifications", value: stats.verifications, icon: Users, description: "Employer verification requests" }
+    { label: "Issued Diplomas", value: stats.issuedDip || 0, icon: Award, description: "Total SBT diplomas minted" },
+    { label: "Active Diplomas", value: stats.activeDip || 0, icon: CheckCircle, description: "Valid and non-revoked credentials" },
+    { label: "Revoked Diplomas", value: stats.revokeDip || 0, icon: ShieldAlert, description: "Diplomas marked as invalid" },
+    { label: "Verifications", value: stats.verification, icon: Users, description: "Employer verification requests" }
   ];
 
   return (

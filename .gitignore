@@ -37,3 +37,6 @@ pnpm-debug.log*
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+src/contracts/artifacts
+src/contracts/cache

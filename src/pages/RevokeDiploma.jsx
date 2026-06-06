@@ -43,12 +43,17 @@ export default function RevokeDiploma() {
       </div>
 
       <form className="form-card" onSubmit={handleRevoke}>
-        <label>Diploma Token ID<input value={tokenId} onChange={(event) => setTokenId(event.target.value)} placeholder="Example: 15" required /></label>
-        <label>Revocation Reason<textarea value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Explain why this diploma should be revoked" rows={5} /></label>
+        <label>Diploma Token ID
+          <input value={tokenId} onChange={(event) => setTokenId(event.target.value)} placeholder="Example: 15" required />
+        </label>
+        <label>Revocation Reason
+          <textarea value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Explain why this diploma should be revoked" rows={5} />
+        </label>
         <LoadingButton className="danger-button" loading={loading}>Revoke Diploma</LoadingButton>
       </form>
 
-      <Alert type="error" title="Revocation failed" message={error} />
+      {/* Conditionally render the alert so it only shows when an error exists */}
+      {error && <Alert type="error" title="Revocation failed" message={error} />}
 
       {result && (
         <div className="result-card warning">

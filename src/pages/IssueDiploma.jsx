@@ -65,7 +65,7 @@ export default function IssueDiploma() {
         <LoadingButton className="primary-button" loading={loading}>Mint Diploma SBT</LoadingButton>
       </form>
 
-      <Alert type="error" title="Issue failed" message={error} />
+      {error && <Alert type="error" title="Issue failed" message={error} />}
 
       {result && (
         <div className="result-card success">

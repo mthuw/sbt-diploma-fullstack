@@ -8,9 +8,9 @@ export default function DiplomaCard({ diploma }) {
           <p className="eyebrow">Diploma Soulbound Token</p>
           <h3>{diploma.degreeName || "Unknown Degree"}</h3>
         </div>
-        <span className={`status-badge ${diploma.revoked ? "revoked" : "valid"}`}>
-          {diploma.revoked ? "Revoked" : "Valid"}
-        </span>
+        <span className={`status-badge ${diploma.status === "REVOKED" ? "revoked" : "valid"}`}>
+          {diploma.status === "REVOKED" ? "Revoked" : "Valid"}
+</span>
       </div>
 
       <div className="info-grid">

@@ -1,23 +1,18 @@
 import { Router } from "express";
 import {
-  issueDiploma,
+  saveStudent,
+  hashMetadata,
   getAllDiplomas,
-  getDiplomaById,
+  getStats,
   verifyDiploma,
-  revokeDiploma,
-  deleteDiploma,
+  revokeDip,
 } from "../controllers/diplomaController.js";
 
 const diplomaRouter = Router();
-
-// Public verification — no auth required (employer portal)
-diplomaRouter.get("/verify/:query", verifyDiploma);
-
-// Authenticated university-admin routes
-diplomaRouter.post("/issue", issueDiploma);
+diplomaRouter.post("/hash", hashMetadata);
+diplomaRouter.post("/issue", saveStudent);
 diplomaRouter.get("/", getAllDiplomas);
-diplomaRouter.get("/:id", getDiplomaById);
-diplomaRouter.patch("/:tokenId/revoke", revokeDiploma);
-diplomaRouter.delete("/:id", deleteDiploma);
-
+diplomaRouter.get("/stats", getStats);
+diplomaRouter.get("/verify", verifyDiploma);
+diplomaRouter.post("/:token_id/revoke", revokeDip);
 export default diplomaRouter;
